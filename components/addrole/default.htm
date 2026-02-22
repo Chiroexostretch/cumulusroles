@@ -1,0 +1,10 @@
+<h3>Add role</h3>
+{{ form_ajax(__SELF__~'::onSave', { 'id': 'add-role-form'}) }}
+    <div id="add-role-form-fields">
+        {% partial __SELF__ ~ '::role_form_fields' features=__SELF__.features %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        {{ 'initbiz.cumulusroles::lang.role_form.save_button'|trans }}
+    </button>
+{{ form_close() }}

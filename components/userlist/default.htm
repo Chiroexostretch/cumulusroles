@@ -1,0 +1,10 @@
+<h3>List of users</h3>
+
+<form data-request="{{ __SELF__ }}::onSearch">
+    <input name="search">
+    <input type="submit" value="Search">
+</form>
+
+<div id="{{ __SELF__ }}-userList">
+    {% partial __SELF__ ~ '::list' %}
+</div>

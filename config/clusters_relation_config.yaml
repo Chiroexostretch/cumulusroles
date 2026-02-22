@@ -1,0 +1,20 @@
+users:
+    label: ''
+    view:
+        list: $/initbiz/cumulusroles/config/user_columns.yaml
+        toolbarButtons: add|remove
+        showSearch: true
+
+    manage:
+        list: $/rainlab/user/models/user/columns.yaml
+    pivot:
+        form: $/initbiz/cumulusroles/config/pivot_role_fields.yaml
+
+roles:
+    label: 'initbiz.cumulusroles::lang.role.relation_label'
+    view:
+        list: $/initbiz/cumulusroles/models/clusterrole/columns.yaml
+        toolbarButtons: create|delete
+    manage:
+        list: $/initbiz/cumulusroles/models/clusterrole/columns.yaml
+        form: $/initbiz/cumulusroles/models/clusterrole/fields.yaml

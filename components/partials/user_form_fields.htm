@@ -1,0 +1,81 @@
+<div>
+    {% if clusterUser %}
+        <input type="hidden" name="id" value="{{ clusterUser.id }}" >
+    {% endif %}
+
+    <label for="{{ __SELF__ }}-user_name">
+        {{ 'initbiz.cumulusroles::lang.user_form.user_name'|trans }}
+    </label>
+    <input
+        id="{{ __SELF__ }}-user_name"
+        type="text"
+        name="name"
+        value="{{ clusterUser.name }}"
+        {% if clusterUser and ('name' not in userAttributes) %}
+            readonly
+        {% endif %}
+        >
+</div>
+
+<div>
+    <label for="{{ __SELF__ }}-user_surname">
+        {{ 'initbiz.cumulusroles::lang.user_form.user_surname'|trans }}
+    </label>
+    <input
+        id="{{ __SELF__ }}-user_surname"
+        type="text"
+        name="surname"
+        value="{{ clusterUser.surname }}"
+        {% if clusterUser and ('surname' not in userAttributes) %}
+            readonly
+        {% endif %}
+        >
+</div>
+
+<div>
+    <label for="{{ __SELF__ }}-user_email">
+        {{ 'initbiz.cumulusroles::lang.user_form.user_email'|trans }}
+    </label>
+    <input
+        id="{{ __SELF__ }}-user_email"
+        type="text"
+        name="email"
+        value="{{ clusterUser.email }}"
+        {% if clusterUser and ('email' not in userAttributes) %}
+            readonly
+        {% endif %}
+        >
+</div>
+
+{% if clusterUser and ('password' in userAttributes) %}
+<div>
+    <label for="{{ __SELF__ }}-user_password">
+        {{ 'initbiz.cumulusroles::lang.user_form.user_password'|trans }}
+    </label>
+    <input id="{{ __SELF__ }}-user_password" type="password" name="password">
+</div>
+
+<div>
+    <label for="{{ __SELF__ }}-user_password_confirmation">
+        {{ 'initbiz.cumulusroles::lang.user_form.user_password_confirmation'|trans }}
+    </label>
+    <input id="{{ __SELF__ }}-user_password_confirmation" type="password" name="password_confirmation">
+</div>
+{% endif %}
+
+<div>
+    <label for="{{ __SELF__ }}-user_role">
+        {{ 'initbiz.cumulusroles::lang.user_form.user_role'|trans }}
+    </label>
+    <select
+        id="{{ __SELF__ }}-user_role"
+        name="role_id"
+        >
+        {% for id,name in roles %}
+        {% set userRole = clusterUser.roleForCluster(cluster) %}
+        <option value="{{ id }}" {{ (id == userRole.id) ? 'selected' : '' }}>
+            {{ name|trans }}
+        </option>
+        {% endfor %}
+    </select>
+</div>

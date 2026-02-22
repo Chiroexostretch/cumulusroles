@@ -1,0 +1,10 @@
+# ===================================
+#  Similar Videos Definitions
+# ===================================
+
+fields:
+    pivot[role_id]:
+        label: 'initbiz.cumulusroles::lang.role.label'
+        type: dropdown
+        options:
+            0: 'initbiz.cumulusroles::lang.role.admin'

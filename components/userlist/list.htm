@@ -1,0 +1,39 @@
+<table>
+    <thead>
+        <tr>
+            <th>
+                {{ 'initbiz.cumulusroles::lang.user_list.user_email'|trans }}
+            </th>
+            <th>
+                {{ 'initbiz.cumulusroles::lang.user_list.user_actions'|trans }}
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for clusterUser in __SELF__.users %}
+            <tr>
+                <td>
+                    {{ clusterUser.email }}
+                </td>
+                <td>
+                    <button
+                        data-request="{{ __SELF__}}::onRefreshUpdatePartial"
+                        data-request-data="{user_id: '{{ clusterUser.id }}', partial_id: 'update-user-form-fields'}"
+                        title="{{ 'initbiz.cumulusroles::lang.user_list.edit_user'|trans }}"
+                        class="btn btn-primary btn-sm">
+                        {{ 'initbiz.cumulusroles::lang.user_list.edit_button'|trans }}
+                    </button>
+                    <button
+                        data-request="{{ __SELF__}}::onRemoveUser"
+                        data-request-data="user_id: '{{ clusterUser.id }}'"
+                        data-request-complete="$.oc.stripeLoadIndicator.hide()"
+                        data-request-confirm="{{ 'initbiz.cumulusroles::lang.user_list.remove_user_confirm'|trans }}"
+                        title="{{ 'initbiz.cumulusroles::lang.user_list.remove_user'|trans }}"
+                        class="btn btn-danger btn-sm">
+                        {{ 'initbiz.cumulusroles::lang.user_list.remove_button'|trans }}
+                    </button>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

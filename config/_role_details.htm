@@ -1,0 +1,8 @@
+<?php
+    if (empty($record->pivot->role_id) || $record->pivot->role_id === 0) {
+        echo \Lang::get('initbiz.cumulusroles::lang.role.admin');
+    } else {
+        $role = \initbiz\CumulusRoles\Models\ClusterRole::find($record->pivot->role_id);
+        echo \Lang::get($role->name);
+    }
+?>

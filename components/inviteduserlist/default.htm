@@ -1,0 +1,9 @@
+<div id="invitedUserList">
+    <div class="modal" x-data="{ 'show': false }" x-cloak @keydown.escape="confirm()">
+        <div class="space-y-4">
+            {% partial __SELF__ ~ '::user_list' %}
+
+            {% component 'myHaloUpdateUser' %}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,84 @@
+{% for clusterUser in __SELF__.users %}
+<div class="grid lg:grid-cols-3 clickable-list-item">
+    <div class="border-b lg:border-r lg:border-b-0 border-tertiary p-4 lg:pr-10 flex flex-col justify-between">
+        <div class="flex flex-col items-center">
+            <div>
+                {% if clusterUser.avatar %}
+                <img class="h-20 w-20 rounded-full" src="{{ clusterUser.avatar.thumb(150, 150, ('crop')) }}"
+                    alt="User avatar">
+                {% else %}
+                <i class="fa fa-user text-primary fa-lg rounded-full h-8 w-8 py-2" aria-hidden="true"></i>
+                {% endif %}
+            </div>
+            <h2 class="font-semibold text-xl mt-1">
+                {{ clusterUser.name }}
+                {{ clusterUser.surname }}
+            </h2>
+            <h2 class="font-normal">{{ clusterUser.email }}</h2>
+        </div>
+        <div class="p-4 pt-5 w-full text-center">
+            <hr class="my-1">
+            <div class="flex justify-center items-center space-x-4">
+                <div class="text-left flex items-center justify-between sm:w-auto">
+                    <button type="button" class="hover:text-secondary focus:outline-none" @click="show = true"
+                        data-request="{{ __SELF__ }}::onRefreshUpdatePartial"
+                        data-request-data="{user_id: '{{ clusterUser.id }}', partial_id: 'update-user-form-fields'}"
+                        title="{{ 'initbiz.cumulusroles::lang.user_list.edit_user'|trans }}">
+                        <i class="fas fa-edit"></i>
+                        {{ 'initbiz.cumulusroles::lang.user_list.edit_button'|trans }}
+                    </button>
+                </div>
+                <button type="button" class="hover:text-error focus:outline-none" @click="confirmDelete()">
+                    <i class="fas fa-trash-alt"></i>
+                    {{ 'initbiz.cumulusroles::lang.user_list.remove_button'|trans }}
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="border-b lg:border-r lg:border-b-0 border-tertiary p-4 lg:pr-10 flex flex-col justify-between">
+        <div class="flex flex-col align-center">
+            <h2 class="font-semibold text-lg">Current role:
+                <span class="text-primary font-bold">
+                    {{ clusterUser.roleForCluster(cluster) == 'ADMIN' ? 'initbiz.cumulusroles::lang.role.admin'|trans :
+                    clusterUser.roleForCluster(cluster).name }}
+                </span>
+            </h2>
+            <p>
+                <span class="font-semibold">0</span>
+                sections shared now
+            </p>
+            <p>
+                <span class="font-semibold">0</span>
+                sections shared after death
+            </p>
+            <p class="mt-2"></p>
+        </div>
+        <div class="p-4 w-full text-center">
+            <hr class="my-1">
+            <a href="{{ 'manage-roles'|page({'cluster':cluster.slug}) }}" type="button"
+                class="hover:text-secondary focus:outline-none">
+                <i class="fas fa-cog"></i>
+                Manage roles
+            </a>
+        </div>
+    </div>
+    <div class="p-4 lg:pr-10 flex flex-col justify-between">
+        <div class="flex flex-col align-center">
+            <h2 class="font-semibold text-lg">Status</h2>
+            <h3 class="text-warning font-semibold">
+                Pending
+            </h3>
+            <p>
+                Invitation not yet accepted
+            </p>
+        </div>
+        <div class="p-4 w-full text-center">
+            <hr class="my-1">
+            <button type="button" class="hover:text-secondary focus:outline-none">
+                <i class="fas fa-paper-plane"></i>
+                Resend Invitation
+            </button>
+        </div>
+    </div>
+</div>
+{% endfor %}

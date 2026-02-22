@@ -1,0 +1,95 @@
+tabs:
+    fields:
+        activate_mode:
+            label: initbiz.cumulusroles::lang.settings.activate_mode
+            commentAbove: initbiz.cumulusroles::lang.settings.activate_mode_comment
+            tab: initbiz.cumulusroles::lang.settings.activation_tab
+            span: left
+            type: radio
+
+        password_email_template:
+            label: initbiz.cumulusroles::lang.settings.password_email_template
+            tab: initbiz.cumulusroles::lang.settings.activation_tab
+            type: dropdown
+            span: right
+            trigger:
+                action: show
+                field: activate_mode
+                condition: value[auto]
+
+        activate_page:
+            label: initbiz.cumulusroles::lang.settings.activate_page
+            tab: initbiz.cumulusroles::lang.settings.activation_tab
+            span: right
+            type: dropdown
+            trigger:
+                action: show
+                field: activate_mode
+                condition: value[user]
+
+        activate_email_template:
+            label: initbiz.cumulusroles::lang.settings.activate_email_template
+            tab: initbiz.cumulusroles::lang.settings.activation_tab
+            type: dropdown
+            span: right
+            trigger:
+                action: show
+                field: activate_mode
+                condition: value[user]
+
+        disable_default_invitation_email:
+            label: initbiz.cumulusroles::lang.settings.disable_default_invitation_email
+            tab: initbiz.cumulusroles::lang.settings.activation_tab
+            type: switch
+            trigger:
+                action: show
+                field: activate_mode
+                condition: value[user]
+
+        allow_admin:
+            label: initbiz.cumulusroles::lang.settings.allow_admin
+            commentAbove: initbiz.cumulusroles::lang.settings.allow_admin_desc
+            tab: initbiz.cumulusroles::lang.settings.user_management_tab
+            type: switch
+
+        update_enable:
+            label: initbiz.cumulusroles::lang.settings.update_enable
+            tab: initbiz.cumulusroles::lang.settings.user_management_tab
+            type: switch
+
+        update_allow_password:
+            label: initbiz.cumulusroles::lang.settings.update_allow_password
+            tab: initbiz.cumulusroles::lang.settings.user_management_tab
+            type: switch
+            trigger:
+                action: show
+                field: update_enable
+                condition: checked
+
+        update_allow_name:
+            label: initbiz.cumulusroles::lang.settings.update_allow_name
+            tab: initbiz.cumulusroles::lang.settings.user_management_tab
+            type: switch
+            trigger:
+                action: show
+                field: update_enable
+                condition: checked
+
+        update_allow_email:
+            label: initbiz.cumulusroles::lang.settings.update_allow_email
+            tab: initbiz.cumulusroles::lang.settings.user_management_tab
+            type: switch
+            trigger:
+                action: show
+                field: update_enable
+                condition: checked
+
+        update_allow_username:
+            label: initbiz.cumulusroles::lang.settings.update_allow_username
+            tab: initbiz.cumulusroles::lang.settings.user_management_tab
+            type: switch
+            trigger:
+                action: show
+                field: update_enable
+                condition: checked
+                

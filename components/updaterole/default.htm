@@ -1,0 +1,10 @@
+<h3>Update role</h3>
+{{ form_ajax(__SELF__~'::onUpdate', { 'id': 'update-role-form'}) }}
+    <div id="update-role-form-fields">
+        {% partial __SELF__ ~ '::role_form_fields' features=__SELF__.features %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        {{ 'initbiz.cumulusroles::lang.role_form.update_button'|trans }}
+    </button>
+{{ form_close() }}

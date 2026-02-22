@@ -1,0 +1,4 @@
+permissions:
+    initbiz.cumulusroles.access_settings:
+        tab: 'initbiz.cumuluscore::lang.permissions.cumulus_tab'
+        label: 'initbiz.cumulusroles::lang.permissions.access_settings'

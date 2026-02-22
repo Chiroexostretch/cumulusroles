@@ -1,0 +1,37 @@
+<table>
+    <thead>
+        <tr>
+            <th>
+                {{ 'initbiz.cumulusroles::lang.role_form.feature_name'|trans }}
+            </th>
+            <th>
+                {{ 'initbiz.cumulusroles::lang.role_form.feature_grant'|trans }}
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for code,definition in features %}
+            <tr>
+                <td>
+                    <label for="{{ __SELF__ ~ code }}">
+                        <strong>
+                            {{ definition.name|trans }}
+                        </strong>
+                        <br>
+                        <small>
+                            {{ definition.description|trans }}
+                        </small>
+                        <br>
+                    </label>
+                </td>
+                <td>
+                    <input type="checkbox"
+                           id="{{ __SELF__ ~ code }}"
+                           name="features[{{ code }}]"
+                           {{ (code in role.features) ? 'checked' : '' }}
+                           value="1">
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

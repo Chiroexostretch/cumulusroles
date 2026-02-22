@@ -1,0 +1,18 @@
+subject = "Activate your account"
+description = "Activate the newly created account"
+==
+<p>
+    Hi {{ user.name }},
+</p>
+
+<p>
+    You were invited by {{ creator.full_name }} to use application.
+</p>
+
+<p>
+    Confirm your invitation using the following url:
+</p>
+
+<p>
+    <a href="{{ activationUrl }}">{{ activationUrl }}</a>
+</p>

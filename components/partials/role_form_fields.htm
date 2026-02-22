@@ -1,0 +1,19 @@
+<div>
+    {% if role %}
+        <input type="hidden" name="id" value="{{ role.id }}" >
+    {% endif %}
+
+    <label for="{{ __SELF__ }}-role_name">
+        {{ 'initbiz.cumulusroles::lang.role_form.role_name'|trans }}
+    </label>
+    <input
+        id="{{ __SELF__ }}-role_name"
+        type="text"
+        name="name"
+        value="{{ role.name }}"
+        >
+
+    <div id="role-features">
+        {% partial __SELF__ ~ '::features_table' features=features %}
+    </div>
+</div>

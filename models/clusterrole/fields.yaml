@@ -1,0 +1,22 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    cluster_id:
+        label: ''
+        cssClass: 'hidden'
+    name:
+        label: 'initbiz.cumulusroles::lang.role.name'
+        required: true
+        span: left
+    code:
+        label: 'initbiz.cumulusroles::lang.role.code'
+        span: right
+        required: true
+        preset:
+            field: name
+            type: slug
+    features:
+        label: 'initbiz.cumulusroles::lang.role.features'
+        type: checkboxlist
